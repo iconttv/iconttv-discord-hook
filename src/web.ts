@@ -12,6 +12,7 @@ import {
 import { searchWebMessages } from './service/webSearchService';
 import { getWebAvatars } from './service/webAvatarService';
 import { scheduleWebSessionCleanup } from './service/webSessionCleanupService';
+import { createRecapWeb } from './recap/web';
 import {
   getGuildSettingById,
   setGuildSettingById,
@@ -23,7 +24,7 @@ const secrets = Object.entries(config)
   .map(([, value]) => (typeof value === 'string' ? value : undefined));
 
 const main = async () => {
-  const { origin } = getWebConfiguration();
+  const { origin, secret } = getWebConfiguration();
   const port = Number(config.WEB_PORT);
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error('Invalid WEB_PORT.');
@@ -50,6 +51,7 @@ const main = async () => {
     findSession: findWebSession,
     search: searchWebMessages,
     avatars: getWebAvatars,
+    recap: createRecapWeb(secret),
     getSettings: async guildId => {
       const setting = await getGuildSettingById(guildId);
       return {

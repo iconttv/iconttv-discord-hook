@@ -1,16 +1,5 @@
-import { cp, mkdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { cp } from 'node:fs/promises';
 
-const output = fileURLToPath(new URL('../dist/public/', import.meta.url));
-await mkdir(output, { recursive: true });
-for (const file of [
-  'index.html',
-  'app.js',
-  'message-format.js',
-  'message-images.js',
-  'discord-links.js',
-  'style.css',
-  'favicon.svg',
-]) {
-  await cp(new URL(`../web/${file}`, import.meta.url), `${output}/${file}`);
-}
+const root = new URL('../', import.meta.url);
+await cp(new URL('web/', root), new URL('dist/public/', root), { recursive: true });
+await cp(new URL('src/recap/fonts/', root), new URL('dist/recap/fonts/', root), { recursive: true });

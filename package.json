@@ -7,6 +7,8 @@
   },
   "scripts": {
     "cli": "cross-env NODE_ENV=prod tsx ./src/cli.ts",
+    "recap:guild": "cross-env NODE_ENV=prod tsx ./src/scripts/recap/guild.ts",
+    "recap:member": "cross-env NODE_ENV=prod tsx ./src/scripts/recap/member.ts",
     "dev": "cross-env NODE_ENV=dev nodemon --exec tsx ./src/index.ts",
     "build": "tsc && yarn web-build",
     "web-dev": "cross-env NODE_ENV=dev nodemon --watch src --watch web --ext ts,js,css,html,svg --exec tsx ./src/web.ts",
@@ -36,6 +38,7 @@
   },
   "dependencies": {
     "@elastic/elasticsearch": "^9.3.1",
+    "@resvg/resvg-js": "2.6.2",
     "axios": "^1.13.5",
     "better-sqlite3": "^12.4.1",
     "commander": "^14.0.1",

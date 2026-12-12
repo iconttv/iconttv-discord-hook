@@ -15,6 +15,7 @@ dist
 logs/*
 !logs/.placeholder
 yarn-*.log
+/output/
 
 database/*.db*
 !src/database 

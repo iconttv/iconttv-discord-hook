@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>SERVER RECAP</title>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" />
+  <link rel="stylesheet" href="/guild-recap.css" />
+  <script type="module" src="/guild-recap.js"></script>
+</head>
+<body>
+  <div class="stage">
+    <button class="outside" data-move="-1" aria-label="이전 슬라이드" disabled>←</button>
+    <main class="story-shell">
+      <div id="load-state" role="status"><strong>SERVER RECAP</strong><span id="load-message">불러오는 중</span><button id="retry" hidden>다시 시도</button></div>
+      <article id="guild-recap" hidden>
+        <header class="mast"><strong id="recap-heading"></strong><span id="story-position">01 / 08</span></header>
+        <nav id="story-progress" aria-label="슬라이드 선택"></nav>
+        <section class="slide intro" data-step="0" aria-labelledby="recap-title">
+          <div class="intro-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span id="intro-badge" class="eyebrow"></span><h1 id="recap-title"></h1>
+          <div id="activity-type" class="chip accent" hidden></div>
+          <p id="analysis-comment" class="panel comment" hidden></p>
+          <button class="cta intro-start" data-go="1">서버 기록 보기 →</button>
+        </section>
+        <section class="slide" data-step="1" hidden aria-labelledby="scale-title">
+          <header><span class="eyebrow">SERVER SCALE</span><h2 id="scale-title">올해 우리 서버는</h2></header>
+          <div id="scale-stats" class="bento"></div><div id="peak-moments" class="peaks"></div>
+        </section>
+        <section class="slide" data-step="2" hidden aria-labelledby="channels-title">
+          <header><span class="eyebrow">CHANNELS &amp; STYLE</span><h2 id="channels-title">가장 뜨거웠던 채널</h2></header>
+          <section id="channels-panel" class="panel"><div class="tabs" role="tablist" aria-label="채널 순위"><button id="channel-messages" role="tab" aria-selected="true" aria-controls="channel-list" data-channel="messages">메시지 TOP 3</button><button id="channel-authors" role="tab" aria-selected="false" aria-controls="channel-list" tabindex="-1" data-channel="authors">참여 멤버 TOP 3</button></div><ol id="channel-list" class="rows" role="tabpanel" aria-labelledby="channel-messages"></ol></section>
+          <section id="kinds-panel" class="panel"><h3>서버 메시지 패턴</h3><div id="type-bar" class="stack"></div><div id="type-legend" class="legend"></div></section>
+        </section>
+        <section class="slide" data-step="3" hidden aria-labelledby="time-title">
+          <header><span class="eyebrow">ACTIVE TIME</span><h2 id="time-title">서버가 깨어있는 시간</h2></header>
+          <section id="period-panel" class="panel"><h3 id="time-summary"></h3><ol id="period-list" class="rows"></ol></section>
+          <section id="weekday-panel" class="panel"><h3 id="weekday-summary"></h3><div id="weekday-chart" class="column-chart weekdays"></div></section>
+        </section>
+        <section class="slide" data-step="4" hidden aria-labelledby="voice-title">
+          <header><span class="eyebrow">LIVE &amp; VOICE</span><h2 id="voice-title">함께 달린 방송 시간</h2></header>
+          <div id="voice-stats" class="bento"></div><div id="voice-highlights" class="panel highlight-list"></div>
+        </section>
+        <section class="slide" data-step="5" hidden aria-labelledby="culture-title">
+          <header><span class="eyebrow">CULTURE &amp; TOPICS</span><h2 id="culture-title">올해의 반응과 화제</h2></header>
+          <section id="emoji-panel" class="panel"><h3 id="reaction-summary"></h3><div id="emoji-list" class="emoji-grid"></div></section>
+          <section id="legend-message" class="panel" hidden><span class="eyebrow">올해의 레전드 메시지</span><p id="legend-description"></p><a id="discord-link" class="text-link" target="_blank" rel="noopener noreferrer">디스코드에서 보기 ↗</a></section>
+          <section id="topics-panel" class="panel"><h3>주요 대화 주제</h3><ol id="topic-list" class="rows"></ol><div id="topic-chips" class="chips"></div></section>
+        </section>
+        <section class="slide" data-step="6" hidden aria-labelledby="monthly-title">
+          <header><span class="eyebrow">MONTHLY TREND</span><h2 id="monthly-title">가장 뜨거웠던 달</h2></header>
+          <ol id="month-top" class="rows month-ranking"></ol>
+          <section id="monthly-panel" class="panel"><div class="tabs" role="tablist" aria-label="월별 지표"><button id="month-messages" role="tab" aria-selected="true" aria-controls="monthly-chart" data-month-mode="messages">월별 메시지</button><button id="month-authors" role="tab" aria-selected="false" aria-controls="monthly-chart" tabindex="-1" data-month-mode="authors">월별 활동 멤버</button></div><div id="month-readout" class="readout" aria-live="polite"></div><div id="monthly-chart" class="column-chart months" role="tabpanel" aria-labelledby="month-messages"></div></section>
+        </section>
+        <section class="slide" data-step="7" hidden aria-labelledby="summary-title">
+          <header><span class="eyebrow">SUMMARY</span><h2 id="summary-title"></h2></header>
+          <div class="recap-poster"><span id="poster-context" class="eyebrow"></span><h3 id="poster-guild"></h3><span id="poster-title" class="chip" hidden></span><div id="poster-stats" class="poster-grid"></div></div>
+          <button id="share" class="cta">공유 링크 만들기</button><div id="share-result" hidden><a id="share-link" target="_blank" rel="noopener noreferrer"></a><button id="copy-share">링크 복사</button></div><output id="share-status" aria-live="polite"></output>
+        </section>
+        <footer><button data-move="-1" aria-label="이전 슬라이드">← <span>이전</span></button><span id="footer-step" aria-hidden="true"></span><button data-move="1" aria-label="다음 슬라이드"><span>다음</span> →</button></footer>
+      </article>
+    </main>
+    <button class="outside" data-move="1" aria-label="다음 슬라이드" disabled>→</button>
+  </div>
+</body>
+</html>
