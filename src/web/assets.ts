@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 
 const files = [
   'index.html',
@@ -12,30 +12,30 @@ const files = [
   'favicon.svg',
 ];
 
-export const createWebAssets = (directory: string) => {
+export const createWebAssets = (directory: string, extraFiles: string[] = []) => {
+  const sources = new Map([...files, ...extraFiles].map(file => [basename(file), resolve(directory, file)]));
   const load = async () => {
     const contents = new Map(
       await Promise.all(
-        files.map(
-          async file =>
-            [file, await readFile(resolve(directory, file))] as const
-        )
+        Array.from(sources, async ([file, source]) => [file, await readFile(source)] as const)
       )
     );
     const hash = createHash('sha256');
     for (const [file, content] of contents) hash.update(file).update(content);
     const version = hash.digest('hex').slice(0, 16);
-    const html = contents
-      .get('index.html')!
-      .toString('utf8')
-      .replace(
-        /((?:src|href)=["'])\/([^"'/]+)(["'])/g,
-        (match, prefix: string, file: string, quote: string) =>
-          file !== 'index.html' && files.includes(file)
-            ? `${prefix}/assets/${version}/${file}${quote}`
-            : match
-      );
-    contents.set('index.html', Buffer.from(html));
+    for (const [page, content] of contents) {
+      if (!page.endsWith('.html')) continue;
+      const html = content
+        .toString('utf8')
+        .replace(
+          /((?:src|href)=["'])\/([^"'/]+)(["'])/g,
+          (match, prefix: string, file: string, quote: string) =>
+            !file.endsWith('.html') && contents.has(file)
+              ? `${prefix}/assets/${version}/${file}${quote}`
+              : match
+        );
+      contents.set(page, Buffer.from(html));
+    }
     return { contents, version };
   };
   let pending: ReturnType<typeof load> | undefined;
@@ -44,7 +44,7 @@ export const createWebAssets = (directory: string) => {
     const file = ['/', '/search', '/settings'].includes(path)
       ? 'index.html'
       : (versioned?.[2] ?? path.slice(1));
-    if (!files.includes(file)) return null;
+    if (!sources.has(file)) return null;
     pending ??= load().catch(error => {
       pending = undefined;
       throw error;
@@ -57,7 +57,7 @@ export const createWebAssets = (directory: string) => {
         ? 'text/css'
         : file.endsWith('.svg')
           ? 'image/svg+xml'
-          : 'text/html';
+          : file.endsWith('.woff2') ? 'font/woff2' : file.endsWith('.txt') ? 'text/plain' : 'text/html';
     return {
       content: bundle.contents.get(file)!,
       type,

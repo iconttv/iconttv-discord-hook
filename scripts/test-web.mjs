@@ -38,6 +38,7 @@ try {
       'tests/web-session-cleanup.test.ts',
       'tests/web-session-access.test.ts',
       'tests/web-assets.test.ts',
+      'tests/recap/web/*.test.ts',
     ],
     {
       cwd: temporary,

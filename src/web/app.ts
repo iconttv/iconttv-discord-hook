@@ -9,11 +9,13 @@ import type {
 } from './types';
 import { getWebCapabilities } from './permissions';
 import { SemanticSearchUnavailable } from './circuitBreaker';
+import type { RecapWeb } from '../recap/web';
 
 export interface WebDependencies {
   origin: string;
   assets: string;
   isHealthy?(): boolean;
+  recap?: RecapWeb;
   findSession(token: string): Promise<WebSession | null>;
   search(
     session: WebSession,
@@ -174,7 +176,7 @@ const readAvatarReferences = (
 };
 
 export const createWebServer = (dependencies: WebDependencies) => {
-  const getAsset = createWebAssets(dependencies.assets);
+  const getAsset = createWebAssets(dependencies.assets, dependencies.recap?.files);
   const secure = new URL(dependencies.origin).protocol === 'https:';
   const cookie = (token: string, age: number) =>
     `itv_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secure ? '; Secure' : ''}`;
@@ -194,6 +196,8 @@ export const createWebServer = (dependencies: WebDependencies) => {
     );
     try {
       const url = new URL(request.url ?? '/', dependencies.origin);
+      const recap = dependencies.recap?.handle(request, response, url, dependencies);
+      if (recap) return await recap;
       const path = url.pathname;
       if (
         path === '/health' &&
@@ -370,7 +374,7 @@ export const createWebServer = (dependencies: WebDependencies) => {
       const asset = await getAsset(path);
       if (!asset) throw new HttpError(404, '페이지를 찾을 수 없습니다.');
       response.writeHead(200, {
-        'Content-Type': `${asset.type}; charset=utf-8`,
+        'Content-Type': asset.type.startsWith('text/') ? `${asset.type}; charset=utf-8` : asset.type,
         'X-Web-Asset-Version': asset.version,
       });
       response.end(request.method === 'HEAD' ? undefined : asset.content);

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>RECAP</title>
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" />
+  <link rel="stylesheet" href="/recap.css" />
+  <script type="module" src="/recap.js"></script>
+</head>
+<body>
+  <div class="stage">
+    <button type="button" class="outside" data-move="-1" aria-label="이전" disabled>←</button>
+    <main class="story-shell">
+      <div id="load-state" role="status"><strong>RECAP</strong><span id="load-message">…</span><button id="retry" hidden>다시 시도</button></div>
+      <article id="recap" hidden>
+        <header class="mast"><strong id="recap-heading">RECAP</strong><span id="story-position">01 / 07</span></header>
+        <nav id="story-progress" aria-label="슬라이드"></nav>
+        <section class="slide intro" data-step="0" aria-labelledby="recap-title">
+          <div id="intro-badge" class="eyebrow"></div>
+          <h1 id="recap-title"></h1><div id="title-chips" class="chips" data-block></div>
+          <div data-block><span id="activity-type" class="chip accent"></span></div>
+          <p id="description" class="comment" data-block></p>
+          <button class="cta intro-start" data-go="1">기록 보러가기 →</button>
+        </section>
+        <section class="slide" data-step="1" hidden aria-labelledby="message-title">
+          <header><span class="eyebrow">MESSAGE LOG</span><h2 id="message-title">올해 남긴 메시지</h2></header>
+          <div class="pair">
+            <div class="tile" data-block><span>총 메시지</span><strong id="message-count"></strong><b class="badge" id="message-rank" data-block></b></div>
+            <div class="tile" data-block><span>활동일수</span><strong id="active-days"></strong></div>
+          </div>
+          <section class="panel" data-block><h3>자주 찾은 채널 TOP 3</h3><ol class="rows" id="channel-list"></ol></section>
+          <section class="panel" data-block><h3>메시지 유형</h3><div id="type-bar"></div><div id="type-legend"></div></section>
+        </section>
+        <section class="slide" data-step="2" hidden aria-labelledby="rhythm-title">
+          <header><span class="eyebrow">ACTIVE TIME</span><h2 id="rhythm-title">주로 출몰한 시간</h2></header>
+          <section class="panel" data-block><h3 id="time-summary"></h3><div id="period-list"></div></section>
+          <section class="panel" data-block><h3 id="weekday-summary"></h3><div id="weekday-list"></div></section>
+        </section>
+        <section class="slide" data-step="3" hidden aria-labelledby="highlight-title">
+          <header><span class="eyebrow">HIGHLIGHTS</span><h2 id="highlight-title">연속 기록과 피크 시즌</h2></header>
+          <div class="pair"><div class="tile" data-block><span>최장 연속 활동</span><strong id="streak-days"></strong><small id="streak-range" data-block></small></div><div class="tile" data-block><span>함께한 방송</span><strong id="broadcast-time"></strong><b class="badge" id="broadcast-rank" data-block></b></div></div>
+          <section class="panel" data-block><h3>월별 활성도 TOP 3</h3><ol id="month-top" class="rows"></ol><button class="text-link" data-go="5">전체 월별 그래프 보기 →</button></section>
+        </section>
+        <section class="slide" data-step="4" hidden aria-labelledby="topics-title">
+          <header><span class="eyebrow">TOPICS</span><h2 id="topics-title">올해의 대화 주제</h2></header>
+          <ol class="rows topic-list" id="topic-list" data-block></ol><div id="topic-chips" class="chips" data-block></div>
+        </section>
+        <section class="slide" data-step="5" hidden aria-labelledby="details-title">
+          <header><span class="eyebrow">DETAILS</span><h2 id="details-title">상세 데이터</h2></header>
+          <section class="panel" data-block><h3 id="month-readout" aria-live="polite"></h3><div id="monthly-counts"></div></section>
+          <div id="detail-grid" class="bento" data-block></div>
+        </section>
+        <section id="recap-sharing" class="slide" data-step="6" hidden aria-labelledby="summary-title">
+          <header><span class="eyebrow">SUMMARY</span><h2 id="summary-title"></h2></header>
+          <div class="recap-poster"><span class="eyebrow" id="poster-context"></span><h3 id="poster-member"></h3><div id="poster-title" class="chip" data-block></div><div id="poster-stats"></div></div>
+          <button class="cta" id="share">공유 링크 만들기</button>
+          <div id="share-result" hidden><a id="share-link" target="_blank" rel="noopener noreferrer"></a><button id="copy-share">링크 복사</button></div>
+          <small class="disclosure">원본 대화 내용은 포함되지 않아요.</small><output id="share-status" aria-live="polite"></output>
+        </section>
+        <footer><button data-move="-1" aria-label="이전">←</button><button data-move="1" aria-label="다음">→</button></footer>
+      </article>
+    </main>
+    <button type="button" class="outside" data-move="1" aria-label="다음" disabled>→</button>
+  </div>
+</body>
+</html>
